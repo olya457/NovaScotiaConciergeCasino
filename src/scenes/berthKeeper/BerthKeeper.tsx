@@ -1,0 +1,30 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, {useEffect, useMemo, useState} from 'react';
+import {Modal, Pressable, StyleSheet, Text, View} from 'react-native';
+import {palette} from '../../foundation/palette';
+import {HarbourHeader} from '../../ui/HarbourHeader';
+import {PrismButton} from '../../ui/PrismButton';
+
+const parkingKey = '@nova-cove/held-berth/v1';
+const slots = ['A1','A2','A3','A4','A5','A6','A7','A8','B1','B2','B3','B4','B5','B6','B7','B8','C1','C2','C3','C4','C5','C6','C7','C8'];
+const occupied = new Set(['A1','A4','A7','B2','B6','B8','C1','C4','C6','C7']);
+
+export function BerthKeeper() {
+  const [floor, setFloor] = useState('P1');
+  const [held, setHeld] = useState<string | null>(null);
+  const [pending, setPending] = useState<string | null>(null);
+  useEffect(() => {AsyncStorage.getItem(parkingKey).then(setHeld);}, []);
+  const free = useMemo(() => slots.length - occupied.size - (held ? 1 : 0), [held]);
+  const choose = (slot: string) => {if (!occupied.has(slot) && slot !== held) {setPending(slot);}};
+  const confirm = async () => {if (!pending) {return;} await AsyncStorage.setItem(parkingKey, pending); setHeld(pending); setPending(null);};
+  return <View style={styles.root}><HarbourHeader title="Berth Keeper" /><View style={styles.floors}>{['P1','P2','P3'].map(item => <Pressable key={item} onPress={() => setFloor(item)} style={[styles.floor, floor === item && styles.floorActive]}><Text style={[styles.floorText, floor === item && styles.floorTextActive]}>{item}</Text></Pressable>)}</View><View style={styles.stats}><View style={styles.stat}><Text style={[styles.number, {color: palette.green}]}>{free}</Text><Text style={styles.statLabel}>Available</Text></View><View style={styles.stat}><Text style={[styles.number, {color: palette.red}]}>{occupied.size}</Text><Text style={styles.statLabel}>Occupied</Text></View><View style={styles.stat}><Text style={[styles.number, {color: palette.blue}]}>{held ? 1 : 0}</Text><Text style={styles.statLabel}>My Space</Text></View></View><View style={styles.grid}>{slots.map(slot => {const busy = occupied.has(slot); const mine = held === slot; return <Pressable key={slot} onPress={() => choose(slot)} style={[styles.slot, busy && styles.occupied, mine && styles.mine]}><Text style={[styles.slotText, busy && styles.busyText, mine && styles.mineText]}>{slot}</Text>{mine ? <Text style={styles.mineLabel}>MY SPACE</Text> : null}</Pressable>;})}<View style={styles.aisle}><Text style={styles.aisleText}>AISLE</Text></View></View><View style={styles.legend}><Text style={styles.legendTitle}>LEGEND</Text><View style={styles.legendRow}><Text style={styles.availableKey}>■</Text><Text style={styles.legendText}>Available</Text><Text style={styles.occupiedKey}>■</Text><Text style={styles.legendText}>Occupied</Text><Text style={styles.mineKey}>■</Text><Text style={styles.legendText}>My Space</Text></View></View><Modal visible={!!pending} transparent animationType="fade"><View style={styles.scrim}><View style={styles.dialog}><Text style={styles.dialogTitle}>Parking Spot Confirmation</Text><Text style={styles.dialogBody}>Confirm your parking space at spot <Text style={styles.emphasis}>{pending}</Text>?</Text><View style={styles.actions}><PrismButton label="CONFIRM" onPress={confirm} style={styles.action} /><PrismButton label="CANCEL" variant="outline" onPress={() => setPending(null)} style={styles.action} /></View></View></View></Modal></View>;
+}
+
+const styles = StyleSheet.create({
+  root: {flex: 1}, floors: {height: 47, flexDirection: 'row', backgroundColor: palette.panel}, floor: {flex: 1, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent'}, floorActive: {borderBottomColor: palette.blue}, floorText: {color: palette.mist, fontSize: 12}, floorTextActive: {color: palette.blue, fontWeight: '700'},
+  stats: {height: 62, flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: palette.line}, stat: {flex: 1, alignItems: 'center', borderRightWidth: StyleSheet.hairlineWidth, borderRightColor: palette.line}, number: {fontSize: 18, fontWeight: '800'}, statLabel: {fontSize: 9, color: palette.mist, marginTop: 2},
+  grid: {margin: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 5, position: 'relative'}, slot: {width: '23.5%', height: 53, borderWidth: 1, borderColor: '#17613B', backgroundColor: '#08251B', alignItems: 'center', justifyContent: 'center', borderRadius: 7}, occupied: {borderColor: '#6A2926', backgroundColor: '#2B1515'}, mine: {borderColor: '#6FA8FC', backgroundColor: '#164F9D'}, slotText: {color: palette.green, fontSize: 10}, busyText: {color: palette.red}, mineText: {color: palette.white, fontWeight: '800'}, mineLabel: {color: '#B9D4FF', fontSize: 6, marginTop: 2}, aisle: {position: 'absolute', left: '47%', top: 50, width: '8%', height: 115, borderLeftWidth: 1, borderRightWidth: 1, borderColor: palette.line, alignItems: 'center', justifyContent: 'center'}, aisleText: {color: palette.mist, fontSize: 7, letterSpacing: 1},
+  legend: {marginHorizontal: 16, backgroundColor: palette.panel, borderRadius: 16, padding: 15, borderWidth: 1, borderColor: palette.line}, legendTitle: {fontSize: 9, color: palette.mist, letterSpacing: 1.6}, legendRow: {flexDirection: 'row', alignItems: 'center', marginTop: 14}, legendText: {color: palette.mist, fontSize: 9, marginLeft: 5, marginRight: 13}, availableKey: {color: palette.green}, occupiedKey: {color: palette.red}, mineKey: {color: palette.blue},
+  scrim: {flex: 1, backgroundColor: 'rgba(0,5,13,0.82)', alignItems: 'center', justifyContent: 'center', padding: 24}, dialog: {width: '100%', maxWidth: 400, borderRadius: 22, backgroundColor: palette.panel, borderWidth: 1, borderColor: palette.line, padding: 20}, dialogTitle: {color: palette.white, fontSize: 20, fontWeight: '700', paddingBottom: 14, borderBottomWidth: 1, borderBottomColor: palette.line}, dialogBody: {color: palette.white, fontSize: 15, lineHeight: 23, marginVertical: 24}, emphasis: {color: palette.green, fontWeight: '800'}, actions: {flexDirection: 'row', gap: 10}, action: {flex: 1},
+});
+
