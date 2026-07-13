@@ -19,7 +19,7 @@ export function TideWelcome() {
   const connect = async () => {await AsyncStorage.setItem(stayKey, 'yes'); setLinked(true);};
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <View style={styles.head}><Text style={styles.eyebrow}>CASINO NOVA SCOTIA</Text><Text style={styles.greeting}>Good Evening, Guest</Text></View>
+      <View style={styles.head}><Text style={styles.eyebrow}>NOVA SCOTIA RESORT</Text><Text style={styles.greeting}>Good Evening, Guest</Text></View>
       <Image source={artwork.home} style={styles.hero} />
       <Reveal style={styles.card}>
         {linked ? <>
@@ -35,7 +35,7 @@ export function TideWelcome() {
         </>}
       </Reveal>
       <Text style={styles.sectionLabel}>LOCATION</Text>
-      <Pressable onPress={() => Linking.openURL('https://maps.apple.com/?q=Casino+Nova+Scotia')} style={styles.mapWrap}>
+      <Pressable onPress={() => Linking.openURL('https://maps.apple.com/?q=Nova+Scotia+Resort')} style={styles.mapWrap}>
         <Image source={artwork.map} style={styles.map} />
         <View style={styles.mapBadge}><Text style={styles.pin}>📍</Text><Text style={styles.mapText}>Open in Maps</Text></View>
       </Pressable>
@@ -66,4 +66,3 @@ const styles = StyleSheet.create({
   mapBadge: {position: 'absolute', alignSelf: 'center', bottom: 14, borderRadius: 18, paddingVertical: 8, paddingHorizontal: 13, backgroundColor: 'rgba(5,12,24,0.88)', flexDirection: 'row', alignItems: 'center'},
   pin: {fontSize: 13, marginRight: 6}, mapText: {color: palette.white, fontSize: 12},
 });
-

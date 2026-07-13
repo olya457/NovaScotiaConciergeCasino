@@ -9,7 +9,7 @@ import {PrismButton} from '../../ui/PrismButton';
 import {passageKey} from '../emberPrelude/EmberPrelude';
 
 const stories = [
-  {image: artwork.arrival, title: 'Welcome to Nova Scotia Concierge Casino', body: 'Your complete resort companion for an effortless stay.'},
+  {image: artwork.arrival, title: 'Welcome to Nova Scotia Concierge Resort', body: 'Your complete resort companion for an effortless stay.'},
   {image: artwork.explore, title: 'Discover Every Corner', body: 'Browse venues, explore the property map, and find every experience.'},
   {image: artwork.order, title: 'Order with Ease', body: 'Choose from the restaurant menu and send your order directly to your room.'},
   {image: artwork.suite, title: 'Everything in One Place', body: 'Manage parking and room lighting whenever you need them.'},

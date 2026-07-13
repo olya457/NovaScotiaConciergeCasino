@@ -15,7 +15,6 @@ export const venueArtwork = {
   spa: require('../assets/harbour_places/wellness_spa_vista.png'),
   pool: require('../assets/harbour_places/indoor_pool_vista.png'),
   fitness: require('../assets/harbour_places/fitness_centre_vista.png'),
-  casino: require('../assets/harbour_places/casino_floor_vista.png'),
   conference: require('../assets/harbour_places/conference_centre_vista.png'),
   shop: require('../assets/harbour_places/gift_shop_vista.png'),
 };
@@ -42,4 +41,3 @@ export const dishArtwork = {
   tart: require('../assets/tide_table/seasonal_fruit_tart_plate.png'),
   gelato: require('../assets/tide_table/gelato_selection_plate.png'),
 };
-

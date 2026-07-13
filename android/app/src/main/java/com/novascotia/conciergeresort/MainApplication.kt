@@ -1,4 +1,4 @@
-package com.novascotiaconciergecasino
+package com.novascotia.conciergeresort
 
 import android.app.Application
 import com.facebook.react.PackageList
