@@ -15,7 +15,7 @@ export function HarbourOrbit({navigation}: NativeStackScreenProps<RootStack, 'Ha
   const [active, setActive] = useState<OrbitKey>('TideWelcome');
   const scene = () => {
     if (active === 'QuayDirectory') {return <QuayDirectory open={venue => navigation.navigate('CoveLedger', {venue})} />;}
-    if (active === 'ConstellationAtlas') {return <ConstellationAtlas />;}
+    if (active === 'ConstellationAtlas') {return <ConstellationAtlas open={venue => navigation.navigate('CoveLedger', {venue})} />;}
     if (active === 'GalleyMarket') {return <GalleyMarket />;}
     if (active === 'BerthKeeper') {return <BerthKeeper />;}
     if (active === 'LumenCabin') {return <LumenCabin />;}
@@ -25,4 +25,3 @@ export function HarbourOrbit({navigation}: NativeStackScreenProps<RootStack, 'Ha
 }
 
 const styles = StyleSheet.create({scene: {flex: 1}});
-

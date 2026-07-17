@@ -11,8 +11,8 @@ import {passageKey} from '../emberPrelude/EmberPrelude';
 const stories = [
   {image: artwork.arrival, title: 'Welcome to Nova Scotia Concierge Casino', body: 'Your complete resort companion for an effortless stay.'},
   {image: artwork.explore, title: 'Discover Every Corner', body: 'Browse venues, explore the property map, and find every experience.'},
-  {image: artwork.order, title: 'Order with Ease', body: 'Choose from the restaurant menu and send your order directly to your room.'},
-  {image: artwork.suite, title: 'Everything in One Place', body: 'Manage parking and room lighting whenever you need them.'},
+  {image: artwork.order, title: 'Discover Dining', body: 'Explore menus, dietary details, favourites, and build a personal dining shortlist.'},
+  {image: artwork.suite, title: 'Plan with Confidence', body: 'Remember your parking spot and save stay preferences on your device.'},
 ];
 
 export function AuroraPassage({navigation}: NativeStackScreenProps<RootStack, 'AuroraPassage'>) {
