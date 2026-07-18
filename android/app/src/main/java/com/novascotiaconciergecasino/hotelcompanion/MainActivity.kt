@@ -1,4 +1,4 @@
-package com.novascotiaconciergecasino
+package com.hotelcompanion
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
