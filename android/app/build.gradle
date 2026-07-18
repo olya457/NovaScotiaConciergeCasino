@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.hotelcompanion"
+    namespace "com.myhotelstay"
     defaultConfig {
-        applicationId "com.hotelcompanion"
+        applicationId "com.myhotelstay"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

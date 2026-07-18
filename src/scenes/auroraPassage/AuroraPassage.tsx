@@ -9,7 +9,7 @@ import {PrismButton} from '../../ui/PrismButton';
 import {passageKey} from '../emberPrelude/EmberPrelude';
 
 const stories = [
-  {image: artwork.arrival, title: 'Welcome to Hotel Companion', body: 'Information and planning tools for your stay.'},
+  {image: artwork.arrival, title: 'Welcome to My Hotel Stay', body: 'Information and planning tools for your stay.'},
   {image: artwork.explore, title: 'Explore the Property', body: 'Browse venues and use the property map to find available services.'},
   {image: artwork.order, title: 'Discover Dining', body: 'Explore menus, dietary details, favourites, and build a personal dining shortlist.'},
   {image: artwork.suite, title: 'Plan Your Stay', body: 'Save your parking spot and stay preferences on this device.'},

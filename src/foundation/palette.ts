@@ -1,5 +1,5 @@
 export const palette = {
-  ink: '#08101F',
+  ink: '#11326eff',
   inkSoft: '#0D182B',
   panel: '#152742',
   panelBright: '#1A3153',

@@ -1,4 +1,4 @@
-package com.hotelcompanion
+package com.myhotelstay
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

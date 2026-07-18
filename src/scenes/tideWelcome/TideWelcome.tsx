@@ -108,7 +108,7 @@ export function TideWelcome() {
 
   if (saved && !editing) {
     return <ScrollView contentContainerStyle={styles.content}>
-      <View style={styles.head}><Text style={styles.eyebrow}>HOTEL COMPANION</Text><Text style={styles.heading}>My Visit</Text><Text style={styles.subhead}>Your itinerary is saved on this device.</Text></View>
+      <View style={styles.head}><Text style={styles.eyebrow}>MY HOTEL STAY</Text><Text style={styles.heading}>My Visit</Text><Text style={styles.subhead}>Your itinerary is saved on this device.</Text></View>
       <View style={styles.summary}>
         <View style={styles.summaryRow}><View><Text style={styles.kicker}>VISIT DATE</Text><Text style={styles.value}>{saved.date}</Text></View><View><Text style={styles.kicker}>START TIME</Text><Text style={styles.value}>{saved.time}</Text></View></View>
         <View style={styles.rule} />

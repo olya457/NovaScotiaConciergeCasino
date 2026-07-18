@@ -31,8 +31,8 @@ export function EmberPrelude({navigation}: NativeStackScreenProps<RootStack, 'Em
       <View style={styles.shade} />
       <View style={styles.center}>
         <Animated.View style={{transform: [{scale: glow}]}}><Image source={artwork.crest} style={styles.crest} /></Animated.View>
-        <Text style={styles.title}>Hotel{'\n'}Companion</Text>
-        <Text style={styles.tagline}>Smart Hotel Companion</Text>
+        <Text style={styles.title}>My Hotel{'\n'}Stay</Text>
+        <Text style={styles.tagline}>My Hotel Stay</Text>
       </View>
       <View style={styles.loader}><View style={styles.loaderDot} /></View>
     </ImageBackground>

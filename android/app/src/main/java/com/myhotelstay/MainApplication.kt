@@ -1,4 +1,4 @@
-package com.hotelcompanion
+package com.myhotelstay
 
 import android.app.Application
 import com.facebook.react.PackageList

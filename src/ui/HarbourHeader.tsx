@@ -4,7 +4,7 @@ import {palette} from '../foundation/palette';
 
 type Props = {title: string; subtitle?: string; back?: () => void; right?: React.ReactNode};
 
-export function HarbourHeader({title, subtitle = 'HOTEL COMPANION', back, right}: Props) {
+export function HarbourHeader({title, subtitle = 'MY HOTEL STAY', back, right}: Props) {
   return (
     <View style={styles.wrap}>
       <Text style={styles.eyebrow}>{subtitle}</Text>
