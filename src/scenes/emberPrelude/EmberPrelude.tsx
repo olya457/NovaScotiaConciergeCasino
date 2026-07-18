@@ -31,8 +31,8 @@ export function EmberPrelude({navigation}: NativeStackScreenProps<RootStack, 'Em
       <View style={styles.shade} />
       <View style={styles.center}>
         <Animated.View style={{transform: [{scale: glow}]}}><Image source={artwork.crest} style={styles.crest} /></Animated.View>
-        <Text style={styles.title}>Nova Scotia{'\n'}Concierge Casino</Text>
-        <Text style={styles.tagline}>Smart Guest Companion</Text>
+        <Text style={styles.title}>Hotel{'\n'}Companion</Text>
+        <Text style={styles.tagline}>Smart Hotel Companion</Text>
       </View>
       <View style={styles.loader}><View style={styles.loaderDot} /></View>
     </ImageBackground>
@@ -49,4 +49,3 @@ const styles = StyleSheet.create({
   loader: {position: 'absolute', bottom: 86, alignSelf: 'center', width: 16, height: 16, borderRadius: 8, backgroundColor: 'rgba(255,255,255,0.4)', alignItems: 'center', justifyContent: 'center'},
   loaderDot: {width: 9, height: 9, borderRadius: 5, backgroundColor: palette.white},
 });
-

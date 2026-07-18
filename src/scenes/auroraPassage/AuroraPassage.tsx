@@ -9,10 +9,10 @@ import {PrismButton} from '../../ui/PrismButton';
 import {passageKey} from '../emberPrelude/EmberPrelude';
 
 const stories = [
-  {image: artwork.arrival, title: 'Welcome to Nova Scotia Concierge Casino', body: 'Your complete resort companion for an effortless stay.'},
-  {image: artwork.explore, title: 'Discover Every Corner', body: 'Browse venues, explore the property map, and find every experience.'},
+  {image: artwork.arrival, title: 'Welcome to Hotel Companion', body: 'Information and planning tools for your stay.'},
+  {image: artwork.explore, title: 'Explore the Property', body: 'Browse venues and use the property map to find available services.'},
   {image: artwork.order, title: 'Discover Dining', body: 'Explore menus, dietary details, favourites, and build a personal dining shortlist.'},
-  {image: artwork.suite, title: 'Plan with Confidence', body: 'Remember your parking spot and save stay preferences on your device.'},
+  {image: artwork.suite, title: 'Plan Your Stay', body: 'Save your parking spot and stay preferences on this device.'},
 ];
 
 export function AuroraPassage({navigation}: NativeStackScreenProps<RootStack, 'AuroraPassage'>) {

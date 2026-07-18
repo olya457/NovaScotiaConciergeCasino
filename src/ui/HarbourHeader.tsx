@@ -4,7 +4,7 @@ import {palette} from '../foundation/palette';
 
 type Props = {title: string; subtitle?: string; back?: () => void; right?: React.ReactNode};
 
-export function HarbourHeader({title, subtitle = 'NOVA SCOTIA • NIGHT CONCIERGE', back, right}: Props) {
+export function HarbourHeader({title, subtitle = 'HOTEL COMPANION', back, right}: Props) {
   return (
     <View style={styles.wrap}>
       <Text style={styles.eyebrow}>{subtitle}</Text>
@@ -27,4 +27,3 @@ const styles = StyleSheet.create({
   back: {color: palette.white, fontSize: 40, lineHeight: 32, fontWeight: '200'},
   spacer: {flex: 1},
 });
-

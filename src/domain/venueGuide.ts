@@ -24,5 +24,5 @@ export function isOpenNow(hours: string, date = new Date()) {
 }
 
 export function mapsUrl(venue: Venue) {
-  return `https://maps.apple.com/?q=${encodeURIComponent(`${venue.name}, Casino Nova Scotia Halifax`)}`;
+  return `https://maps.apple.com/?q=${encodeURIComponent(`${venue.name}, Halifax`)}`;
 }

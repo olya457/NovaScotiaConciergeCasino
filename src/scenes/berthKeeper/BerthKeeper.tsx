@@ -48,7 +48,7 @@ export function BerthKeeper() {
       <Info label="Payment" value="Follow instructions at the parking facility" />
       <Info label="Accessible parking" value="Designated spaces are located near accessible entrances" />
       <Text style={styles.ruleText}>Observe all posted signs, height limits and time restrictions. Availability and rates may change.</Text>
-      <PrismButton label="OPEN DIRECTIONS IN MAPS" variant="outline" onPress={() => Linking.openURL('https://maps.apple.com/?q=Casino+Nova+Scotia+Halifax')} />
+      <PrismButton label="OPEN DIRECTIONS IN MAPS" variant="outline" onPress={() => Linking.openURL('https://maps.apple.com/?q=Visitor+Parking+Halifax')} />
     </View>
     <View style={styles.card}><Text style={styles.kicker}>REMEMBER MY PARKING SPOT</Text><View style={styles.levels}>{['P1', 'P2', 'P3', 'Street'].map(item => <Pressable key={item} onPress={() => setLevel(item)} style={[styles.level, level === item && styles.levelActive]}><Text style={[styles.levelText, level === item && styles.levelTextActive]}>{item}</Text></Pressable>)}</View>
       <TextInput value={spot} onChangeText={setSpot} autoCapitalize="characters" placeholder="Space or landmark, e.g. B14" placeholderTextColor={palette.mist} style={styles.input} maxLength={30} />

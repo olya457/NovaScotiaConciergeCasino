@@ -1,5 +1,5 @@
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {StatusBar, StyleSheet, View} from 'react-native';
 import {BerthKeeper} from '../scenes/berthKeeper/BerthKeeper';
 import {ConstellationAtlas} from '../scenes/constellationAtlas/ConstellationAtlas';
@@ -11,11 +11,14 @@ import {ScreenFrame} from '../ui/ScreenFrame';
 import {FloatingOrbit} from './FloatingOrbit';
 import {OrbitKey, RootStack} from './routeTypes';
 
-export function HarbourOrbit({navigation}: NativeStackScreenProps<RootStack, 'HarbourOrbit'>) {
-  const [active, setActive] = useState<OrbitKey>('TideWelcome');
+export function HarbourOrbit({navigation, route}: NativeStackScreenProps<RootStack, 'HarbourOrbit'>) {
+  const [active, setActive] = useState<OrbitKey>(route.params?.active ?? 'TideWelcome');
+  useEffect(() => {
+    if (route.params?.active) {setActive(route.params.active);}
+  }, [route.params?.active, route.params?.selectedVenueId]);
   const scene = () => {
     if (active === 'QuayDirectory') {return <QuayDirectory open={venue => navigation.navigate('CoveLedger', {venue})} />;}
-    if (active === 'ConstellationAtlas') {return <ConstellationAtlas open={venue => navigation.navigate('CoveLedger', {venue})} />;}
+    if (active === 'ConstellationAtlas') {return <ConstellationAtlas selectedVenueId={route.params?.selectedVenueId} open={venue => navigation.navigate('CoveLedger', {venue})} />;}
     if (active === 'GalleyMarket') {return <GalleyMarket />;}
     if (active === 'BerthKeeper') {return <BerthKeeper />;}
     if (active === 'LumenCabin') {return <LumenCabin />;}
